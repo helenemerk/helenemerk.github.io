@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  Personal website of Hélène Merk
+  ============================================================
+
+  HOW TO EDIT THIS PAGE
+  - Only change the words between the tags, like this:
+        <li>Change this text</li>
+    Leave everything inside < and > alone.
+  - Search (Cmd + F) for "EDIT HERE" to find the places that
+    are meant to be changed.
+  - To add a job, study or project: copy one whole block
+    (from <article ...> to </article>), paste it, and change
+    the text in the copy.
+
+  FILES IN THE WEBSITE FOLDER
+  - index.html   this page
+  - photo.jpg    your photo (replace it with a file of the same name)
+  (Your papers are linked from Google Drive, so no PDFs are
+   needed in this folder.)
+  ============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hélène Merk | Management Assistant</title>
+  <meta name="description" content="Hélène Merk, Management Assistant at the Netherlands Cancer Institute: executive and diary support for two leaders, international meeting coordination, research administration and data analysis.">
+  <meta name="author" content="Hélène Merk">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Hélène Merk | Management Assistant">
+  <meta property="og:description" content="Management Assistant at the Netherlands Cancer Institute. Experience, education, research projects and skills.">
+  <!-- EDIT HERE (optional): once your site is online, put its address below and remove the two lines with "OPTIONAL",
+       so your photo shows up in link previews. Example: https://helene-merk.netlify.app/photo.jpg
+  OPTIONAL
+  <meta property="og:image" content="https://YOUR-SITE.netlify.app/photo.jpg">
+  OPTIONAL -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2310243f'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' font-weight='600' fill='%23ffffff' text-anchor='middle'%3EHM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
+  <meta name="theme-color" content="#10243f">
+  <style>
+    /* ==========================================================
+       DESIGN: PROFILE CARD + TIMELINE
+       A navy banner with your photo on a card, a floating menu,
+       and your experience and education as a timeline.
+       ========================================================== */
+
+    /* ---------- Colours, fonts, sizes ---------- */
+    :root {
+      --navy: #10243f;
+      --navy-2: #1c3f78;
+      --blue: #3f6be0;
+      --blue-soft: #edf2fd;
+      --ink: #1d2a3a;
+      --muted: #5f6b7d;
+      --line: #dce3f1;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+
+      --display: "Playfair Display", Georgia, "Times New Roman", serif;  /* name and headings */
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;      /* project titles */
+      --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      --radius: 14px;
+      --shadow: 0 1px 2px rgb(16 36 63 / 0.05), 0 10px 30px rgb(16 36 63 / 0.07);
+      --page-width: 58rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --navy: #e6edfb;
+        --blue: #8aa9ff;
+        --blue-soft: #17233d;
+        --ink: #d9e1f0;
+        --muted: #95a2b8;
+        --line: #25324d;
+        --bg: #0b1222;
+        --card: #121c31;
+        --shadow: none;
+      }
+      .banner { --navy: #0a1730; }
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 1.0625rem/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: var(--blue); }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem; top: -3rem;
+      z-index: 100;
+      padding: 0.5rem 1rem;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 0.75rem; }
+
+    .icon {
+      width: 1em; height: 1em;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wrap {
+      max-width: var(--page-width);
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+    }
+
+    /* ---------- Navy banner ---------- */
+    /* The top part fills exactly one screen: the banner grows on taller
+       screens, so the menu sits at the bottom of the first view and the
+       Experience section starts just below it. */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 5.4rem);
+      min-height: calc(100svh - 5.4rem);
+    }
+
+    .banner {
+      flex: 1 0 11rem;
+      min-height: 11rem;
+      background:
+        radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.09) 1px, transparent 1.5px) 0 0 / 22px 22px,
+        radial-gradient(70% 140% at 85% 0%, var(--navy-2), transparent 70%),
+        var(--navy);
+    }
+
+    /* ---------- Profile card ---------- */
+    .profile {
+      position: relative;
+      margin-top: -5.5rem;
+      padding: 0 2.5rem 1.9rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .profile__photo {
+      width: 8.75rem;
+      height: auto;
+      aspect-ratio: 1;
+      margin: 0 auto;
+      transform: translateY(-50%);
+      margin-bottom: -3.5rem;
+      object-fit: cover;
+      /* EDIT HERE: which part of the photo shows in the circle.
+         The second number moves it up or down:
+         0% = top of the photo, 50% = middle, 100% = bottom.
+         Lower number = more forehead and hair. */
+      object-position: center 5%;
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 6px var(--card),
+        0 0 0 8px var(--blue),
+        0 16px 36px rgb(16 36 63 / 0.25);
+    }
+
+    .profile__name {
+      margin: 0 0 0.2rem;
+      color: var(--navy);
+      font: 600 clamp(2.3rem, 5.4vw, 3.05rem)/1.1 var(--display);
+      letter-spacing: -0.005em;
+    }
+
+    .profile__role {
+      margin: 0;
+      color: var(--blue);
+      font-size: 1.2rem;
+    }
+
+    .profile__role span { white-space: nowrap; }
+
+    .profile__contact {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1.1rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    .profile__contact li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      background: var(--blue-soft);
+      border-radius: 99px;
+      color: var(--navy);
+    }
+
+    .profile__contact .icon { color: var(--blue); }
+
+    .profile__contact a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .profile__contact a:hover { text-decoration: underline; }
+
+    .profile__intro {
+      max-width: 46rem;
+      margin: 1.4rem auto 0;
+      padding-top: 1.3rem;
+      border-top: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .profile__intro p {
+      margin: 0 0 0.7rem;
+      font: 400 1.08rem/1.65 var(--sans);
+    }
+
+    .profile__intro p:last-child { margin-bottom: 0; }
+
+    /* ---------- Floating menu ---------- */
+    .menu {
+      position: sticky;
+      top: 0.9rem;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      margin: 1.1rem 0 0;
+      pointer-events: none;
+    }
+
+    .menu ul {
+      display: flex;
+      gap: 0.25rem;
+      max-width: 100%;
+      margin: 0;
+      padding: 0.3rem;
+      overflow-x: auto;
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      box-shadow: var(--shadow);
+      list-style: none;
+      pointer-events: auto;
+      scrollbar-width: none;
+    }
+
+    .menu a {
+      display: block;
+      padding: 0.4rem 0.95rem;
+      border-radius: 99px;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .menu a:hover { background: var(--blue-soft); }
+
+    .menu a[aria-current="true"] {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* ---------- Sections ---------- */
+    .section { padding: 3.5rem 0 0; }
+
+    .section__title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 0 1.8rem;
+      color: var(--navy);
+      font: 600 1.8rem/1.15 var(--display);
+      letter-spacing: -0.005em;
+    }
+
+    .section__icon {
+      display: grid;
+      place-items: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .section__icon .icon { width: 1.15rem; height: 1.15rem; }
+
+    /* ---------- Timeline ---------- */
+    .timeline {
+      position: relative;
+      margin: 0;
+      padding: 0 0 0 2.4rem;
+      list-style: none;
+    }
+
+    /* the vertical line */
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 1.15rem;
+      top: 0.6rem;
+      bottom: 0.6rem;
+      width: 2px;
+      background: linear-gradient(var(--blue), var(--line));
+    }
+
+    .timeline__item {
+      position: relative;
+      margin-bottom: 1.3rem;
+    }
+
+    .timeline__item:last-child { margin-bottom: 0; }
+
+    /* the dot on the line */
+    .timeline__item::before {
+      content: "";
+      position: absolute;
+      left: calc(-2.4rem + 1.15rem - 6px);
+      top: 1.75rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 3px solid var(--blue);
+    }
+
+    .entry {
+      padding: 1.5rem 1.75rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .entry__when {
+      display: inline-block;
+      margin: 0 0 0.6rem -0.7rem;  /* shifts the bubble left so its text lines up with the title */
+      padding: 0.15rem 0.7rem;
+      background: var(--blue-soft);
+      border-radius: 99px;
+      color: var(--blue);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .entry__title {
+      margin: 0;
+      color: var(--navy);
+      font: 700 1.2rem/1.35 var(--sans);
+    }
+
+    .entry__org {
+      margin: 0.05rem 0 0.8rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .entry__place {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .bullets {
+      list-style: disc;
+      margin: 0 0 0.9rem;
+      padding-left: 1.2rem;
+    }
+
+    .bullets li { margin: 0.25rem 0; }
+
+    .bullets li::marker,
+    .more li::marker { color: var(--blue); }
+
+    /* ---------- "More about..." boxes ---------- */
+    details { margin-top: 0.9rem; }
+
+    summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--blue);
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::before {
+      content: "+";
+      display: inline-grid;
+      place-items: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      line-height: 1;
+    }
+
+    details[open] > summary::before { content: "–"; }
+    summary:hover { text-decoration: underline; }
+
+    .more {
+      margin-top: 0.8rem;
+      padding: 1.1rem 1.3rem;
+      background: var(--bg);
+      border-left: 3px solid var(--blue);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .more h4 {
+      margin: 0.2rem 0 0.25rem;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .more p, .more ul { margin: 0 0 0.75rem; }
+    .more ul { padding-left: 1.2rem; list-style: disc; }
+    .more > :last-child { margin-bottom: 0; }
+
+    /* ---------- Tags and buttons ---------- */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 0.12rem 0.7rem;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      background: var(--blue);
+      border: 1.5px solid var(--blue);
+      border-radius: 99px;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: filter 0.15s;
+    }
+
+    .btn:hover { filter: brightness(1.1); }
+
+    .btn--soon {
+      background: transparent;
+      border: 1.5px dashed var(--line);
+      color: var(--muted);
+      cursor: default;
+    }
+    .btn--soon:hover { filter: none; }
+
+    .btn--light {
+      background: #fff;
+      border-color: #fff;
+      color: #10243f;
+    }
+
+    /* ---------- Projects ---------- */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+      gap: 1.3rem;
+    }
+
+    /* Each card shares the same rows (icon, title, type, text, summary,
+       tags, button), so these line up across cards side by side. */
+    @supports (grid-template-rows: subgrid) {
+      .project-grid { row-gap: 0; }
+
+      .project.project {
+        display: grid;
+        grid-row: span 7;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        margin-bottom: 1.3rem;
+      }
+
+      .project > * { align-self: start; }
+      .project .btn { align-self: end; justify-self: start; }
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .project__badge {
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      margin-bottom: 1rem;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .project__badge .icon { width: 1.3rem; height: 1.3rem; }
+
+    .project__title {
+      margin: 0;
+      color: var(--navy);
+      font: 600 1.22rem/1.3 var(--serif);
+    }
+
+    .project__meta {
+      margin: 0.2rem 0 0.75rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .project > p:not(.project__meta) { margin: 0 0 0.9rem; }
+    .project .tags { align-content: start; }
+    .project details { margin: 0 0 1.2rem; }
+    .project .tags { margin-bottom: 0.9rem; }
+    .project .btn { margin-top: auto; align-self: flex-start; }
+
+    /* ---------- Skills ---------- */
+    .skills-card {
+      padding: 2rem;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .competencies {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 0.75rem;
+      margin: 0 0 2.2rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .competencies li {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--navy);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .competencies .icon {
+      width: 2.3rem; height: 2.3rem;
+      padding: 0.55rem;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      stroke-width: 1.8;
+      color: var(--blue);
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .subheading {
+      margin: 0 0 0.9rem;
+      color: var(--navy);
+      font: 600 1.18rem/1.3 var(--display);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      gap: 0.55rem 1rem;
+      margin: 0;
+    }
+
+    .skills dt { color: var(--navy); font-weight: 700; }
+    .skills dd { margin: 0; }
+
+    .languages { margin: 0; }
+    .languages div { margin-bottom: 0.85rem; }
+    .languages div:last-child { margin-bottom: 0; }
+
+    .languages dt {
+      display: flex;
+      justify-content: space-between;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .languages dt span {
+      color: var(--muted);
+      font-size: 0.93rem;
+      font-weight: 400;
+    }
+
+    .languages dd { margin: 0.3rem 0 0; }
+
+    /* Level bar: style="--level: 1" up to "--level: 5" */
+    .level {
+      display: block;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .level::before {
+      content: "";
+      display: block;
+      height: 100%;
+      width: calc(var(--level) * 20%);
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--blue), color-mix(in srgb, var(--blue) 70%, #7fd1ff));
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-card {
+      padding: 2.75rem 2rem;
+      background:
+        radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.08) 1px, transparent 1.5px) 0 0 / 22px 22px,
+        radial-gradient(60% 120% at 100% 0%, var(--navy-2), transparent 70%),
+        #10243f;
+      border-radius: var(--radius);
+      color: #dfe7f8;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      margin: 0 0 0.4rem;
+      color: #fff;
+      font: 600 1.75rem/1.2 var(--display);
+    }
+
+    .contact-card p { margin: 0 0 1.4rem; }
+
+    .site-footer {
+      padding: 2.5rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 640px) {
+      .skills { grid-template-columns: 1fr; gap: 0.15rem; }
+      .skills dd { margin-bottom: 0.6rem; }
+      .profile__name { font-size: 2.2rem; }
+      .banner { flex-basis: 8rem; min-height: 8rem; }
+      .profile { margin-top: -3.75rem; padding: 0 1.25rem 1.35rem; }
+      .menu { margin-top: 0.85rem; }
+      .profile__photo { width: 7.5rem; margin-bottom: -3rem; }
+      .profile__contact li { font-size: 0.9rem; }
+      .profile__intro { margin-top: 1.1rem; padding-top: 1rem; }
+      .profile__intro p { margin-bottom: 0.55rem; font-size: 0.96rem; line-height: 1.5; }
+      .profile__contact { margin-top: 0.9rem; }
+      .menu ul { margin-inline: 0.5rem; }
+      .menu ul { gap: 0; }
+      .menu a { padding: 0.4rem 0.5rem; font-size: 0.86rem; }
+      .timeline { padding-left: 1.6rem; }
+      .timeline::before { left: 0.45rem; }
+      .timeline__item::before { left: calc(-1.6rem + 0.45rem - 6px); }
+      .entry, .project, .skills-card { padding: 1.25rem 1.2rem; }
+      .two-columns { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+
+    /* ---------- Printing ---------- */
+    @media print {
+      .banner, .menu, .btn, summary, #contact, .skip-link { display: none !important; }
+      .site-header { min-height: 0; }
+      .profile { margin-top: 0; }
+      .profile__photo { transform: none; margin: 0 auto 1rem; }
+      .entry, .project, .profile, .skills-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6m0 3c0-2 1.5-3 3-3s2 1 2 3v3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 14.2c3 0 5.5 2 5.5 5.3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-checklist" viewBox="0 0 24 24"><path d="m4 6 2 2 3-3.5M4 14l2 2 3-3.5M13 7h7M13 15h7"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+
+<!-- ===================== HEADER (banner + profile card) ===================== -->
+<header class="site-header" id="top">
+  <div class="banner" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="profile">
+      <!-- To change your photo: replace photo.jpg in the folder with a new photo of the same name -->
+      <img class="profile__photo" src="photo.jpg" alt="Portrait of Hélène Merk" width="380" height="380" fetchpriority="high">
+      <h1 class="profile__name">Hélène Merk</h1>
+      <p class="profile__role"><span>Management Assistant</span> · <span>BSc Psychology</span></p>
+
+      <ul class="profile__contact">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:helene.merk99@gmail.com">helene.merk99@gmail.com</a></li>
+        <!-- EDIT HERE: your location -->
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Amsterdam, Netherlands</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><a href="https://www.linkedin.com/in/helene-merk" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+
+      <div class="profile__intro">
+        <!-- EDIT HERE: your introduction -->
+          <p>Management Assistant at the Netherlands Cancer Institute (NKI-AVL), supporting two group leaders and managing two busy calendars with competing priorities. I organise international research meetings, coordinate European collaborations and help keep the day-to-day operations of both groups running smoothly.</p>
+          <p>My role is growing beyond administrative support, with more project coordination and involvement in research. With a BSc in Psychology, I bring an analytical mindset, a proactive approach, and strong organisational and communication skills.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ===================== MENU ===================== -->
+<nav class="menu" aria-label="Main">
+  <ul class="js-nav">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <h2 class="section__title" id="experience-title">
+      <span class="section__icon" aria-hidden="true"><svg class="icon"><use href="#i-briefcase"/></svg></span>
+      Experience
+    </h2>
+    <ol class="timeline">
+        <li class="timeline__item">
+          <article class="entry">
+            <p class="entry__when"><time datetime="2025-10">October 2025</time> – Present</p>
+            <h3 class="entry__title">Management Assistant</h3>
+            <p class="entry__org">Netherlands Cancer Institute – Antoni van Leeuwenhoek (NKI-AVL) <span class="entry__place">· Amsterdam, Netherlands</span></p>
+            <ul class="bullets">
+              <li>Managing the calendars of two group leaders and supporting daily group operations</li>
+              <li>Organising international research meetings and coordinating European collaborations</li>
+              <li>Growing project coordination and research responsibilities</li>
+            </ul>
+            <ul class="tags">
+              <li>Diary management</li>
+              <li>Project coordination</li>
+              <li>International collaboration</li>
+              <li>Research support</li>
+              <li>Attention to detail</li>
+            </ul>
+            <details>
+              <summary>More about this role</summary>
+              <div class="more">
+                <!-- EDIT HERE: your own story. Each <h4> is a small heading, each <p> a paragraph. -->
+                <h4>Supporting two group leaders</h4>
+                <p>I support two group leaders, managing their calendars and coordinating their often demanding schedules. This involves much more than planning meetings: I help keep the day-to-day operations of the research group running smoothly, making sure meetings are well organised and everyone has what they need to stay on track.</p>
+                <h4>International collaboration</h4>
+                <p>A significant part of my work also involves international collaboration. The Antoni van Leeuwenhoek Hospital (NKI-AVL) is one of the OECI Cancer Centres. The OECI (Organisation of European Cancer Institutes) brings together cancer institutes from across Europe to improve cancer research and care.</p>
+                <p>In November 2026, I organised an international meeting at the NKI-AVL, with participants from more than nine different countries. My responsibilities included everything from the initial planning and communication to the practical arrangements and financial reimbursements. In addition to the OECI, our research group is involved in several collaborative studies, bringing together knowledge and expertise from across the world.</p>
+                <h4>A growing role</h4>
+                <p>Over time, my role has naturally grown beyond administrative support. I am becoming increasingly involved in project coordination and taking on more responsibility within the group's research activities. This has given me the opportunity to further develop my professional skill set.</p>
+                <h4>Contributing to research</h4>
+                <p>I have also started contributing directly to research. I have been involved in a study carried out in collaboration with an Australian research group, in which I organised the Dutch data. In addition, I am involved in setting up new research projects and continue to support research administration and documentation.</p>
+              </div>
+            </details>
+          </article>
+        </li>
+
+        <li class="timeline__item">
+          <article class="entry">
+            <p class="entry__when"><time datetime="2019-03">March 2019</time> – <time datetime="2020-04">April 2020</time></p>
+            <h3 class="entry__title">Sales Associate</h3>
+            <p class="entry__org">Nelson Schoenen <span class="entry__place">· Amsterdam, Netherlands</span></p>
+            <ul class="bullets">
+              <li>Providing customer service in a shoe store</li>
+              <li>Supporting administrative tasks</li>
+            </ul>
+            <ul class="tags">
+              <li>Interpersonal skills</li>
+              <li>Sales</li>
+              <li>Problem-solving</li>
+            </ul>
+            <details>
+              <summary>More about this role</summary>
+              <div class="more">
+                <!-- EDIT HERE: add your own words about this job. -->
+                <h4>Customer service</h4>
+                <p>As a Sales Associate at Nelson, I gained experience in customer service and retail operations. I helped customers find the right shoes by understanding their needs, providing product advice and ensuring a positive shopping experience. It taught me how to communicate effectively, work with different types of people and remain customer-focused.</p>
+                <h4>Reorganising the stockroom</h4>
+                <p>In addition to my customer service responsibilities, I was given the responsibility of reorganising the stockroom. Taking on this responsibility helped me develop my organisational skills, attention to detail and ability to work independently.</p>
+                <h4>Administrative tasks</h4>
+                <p>I also gained my first experience with administrative tasks, including processing incoming deliveries and supporting the daily administrative operations of the store.</p>
+              </div>
+            </details>
+          </article>
+        </li>
+    </ol>
+  </section>
+
+  <!-- ===================== EDUCATION ===================== -->
+  <section class="section" id="education" aria-labelledby="education-title">
+    <h2 class="section__title" id="education-title">
+      <span class="section__icon" aria-hidden="true"><svg class="icon"><use href="#i-cap"/></svg></span>
+      Education
+    </h2>
+    <ol class="timeline">
+        <li class="timeline__item">
+          <article class="entry">
+            <p class="entry__when"><time datetime="2020-09">September 2020</time> – <time datetime="2024-07">July 2024</time></p>
+            <h3 class="entry__title">BSc Psychology</h3>
+            <p class="entry__org">Maastricht University <span class="entry__place">· Maastricht, Netherlands</span></p>
+            <ul class="bullets">
+              <li>Focus on Neuropsychology</li>
+              <li>GPA 7.22</li>
+              <li>Thesis graded 8.0</li>
+            </ul>
+            <ul class="tags">
+              <li>Research methods</li>
+              <li>Data analysis</li>
+              <li>Neuropsychology</li>
+              <li>Human behaviour</li>
+              <li>Academic writing</li>
+            </ul>
+            <details>
+              <summary>More about my studies</summary>
+              <div class="more">
+                <!-- EDIT HERE: what you learned, courses you liked, what you took away. -->
+                <h4>Neuropsychology</h4>
+                <p>My studies focused on how the brain shapes behaviour. I learned to design and evaluate studies and to analyse data using SPSS.</p>
+                <h4>Electives</h4>
+                <p>My electives connected psychology to law, climate change and hormones, which gave me a broad view of human behaviour:</p>
+                <ul>
+                  <li>International Psychology &amp; Climate Change</li>
+                  <li>Neuropsychology &amp; Law</li>
+                  <li>Forensic &amp; Legal Psychology</li>
+                  <li>Hormones, the Brain and Behaviour</li>
+                </ul>
+                <h4>Thesis</h4>
+                <p>I wrote my thesis on children's false memories in investigative questioning (graded 8.0). You can read it in the <a href="#projects">projects</a> section.</p>
+              </div>
+            </details>
+          </article>
+        </li>
+
+        <li class="timeline__item">
+          <article class="entry">
+            <p class="entry__when"><time datetime="2011-09">September 2011</time> – <time datetime="2019-07">July 2019</time></p>
+            <h3 class="entry__title">Pre-University Secondary Education</h3>
+            <p class="entry__org">Pieter Nieuwland College <span class="entry__place">· Amsterdam, Netherlands</span></p>
+            <ul class="bullets">
+              <li>Economics &amp; Society</li>
+            </ul>
+            <ul class="tags">
+              <li>Teamwork</li>
+              <li>Presentation skills</li>
+              <li>Languages</li>
+            </ul>
+            <details>
+              <summary>More about my high school</summary>
+              <div class="more">
+                <!-- EDIT HERE: add your own words about this period. -->
+                <h4>Courses</h4>
+                <p>Focused courses on Economics, Management &amp; Organization, History, and Languages.</p>
+                <h4>Final research project</h4>
+                <p><em>"The Evolution of Dutch Women's Role in Society and Its Influence on Women's Status Today"</em> (grade: 9.0)</p>
+              </div>
+            </details>
+          </article>
+        </li>
+    </ol>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <h2 class="section__title" id="projects-title">
+      <span class="section__icon" aria-hidden="true"><svg class="icon"><use href="#i-doc"/></svg></span>
+      Research projects
+    </h2>
+    <div class="project-grid">
+        <article class="project">
+          <span class="project__badge"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span>
+          <h3 class="project__title">Children's False Memories in Investigative Questioning</h3>
+          <p class="project__meta">BSc thesis · 2023</p>
+          <p>How children's memories are shaped during investigative questioning.</p>
+          <ul class="tags">
+            <li>Neuropsychology</li>
+            <li>Forensic psychology</li>
+            <li>Memory</li>
+          </ul>
+          <details>
+            <summary>Read the full summary</summary>
+            <div class="more">
+              <!-- EDIT HERE: paste the abstract of your thesis for a richer summary. -->
+              <p>The reliability of testimonies of children is a growing concern. It is, therefore, important to investigate whether the memories have been tainted. In this thesis I researched how factors such as suggestibility and emotional charge can influence the memories of children during investigative questioning. Understanding factors that influence the creation of false memories is crucial in minimizing their occurrence and preventing the charging of innocent individuals.</p>
+            </div>
+          </details>
+          <!-- EDIT HERE: link to the paper (between the quotes after href=) -->
+          <a class="btn" href="https://drive.google.com/file/d/1zywbH47tirVejMjiboL9zP1N2CkN3aRi/view" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>
+            Read the thesis
+          </a>
+        </article>
+
+        <article class="project">
+          <span class="project__badge"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span>
+          <h3 class="project__title">Still Want To Be Notified? The Influence of Turning Off Instagram Notifications</h3>
+          <p class="project__meta">Course project · 2022</p>
+          <p>A one-week study on what happens when you turn off Instagram notifications.</p>
+          <ul class="tags">
+            <li>Intervention study</li>
+            <li>Social media</li>
+            <li>Wellbeing</li>
+          </ul>
+          <details>
+            <summary>Read the full summary</summary>
+            <div class="more">
+              <!-- EDIT HERE: paste the abstract of your paper for a richer summary. -->
+              <p>Despite various benefits of social media, frequent social media use and receiving constant notifications have raised health-related concerns. This research was aimed at investigating the effects of turning off Instagram notifications on screen time, fear of missing out (FOMO), social connectedness, and anxiety. Participants were asked to turn off Instagram notifications for a duration of one week and were asked to fill in a questionnaire assessing the variables at two different time points; once before and once after the seven-day intervention.</p>
+            </div>
+          </details>
+          <!-- EDIT HERE: link to the paper (between the quotes after href=) -->
+          <a class="btn" href="https://drive.google.com/file/d/1V2DJRDJgMlTu01qIkEyVPJ27qQcKiJuf/view" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>
+            Read the paper
+          </a>
+        </article>
+
+        <article class="project">
+          <span class="project__badge"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></span>
+          <h3 class="project__title">True Crime: Causes for our Fascination</h3>
+          <p class="project__meta">Literature research · 2022</p>
+          <p>Why are we so fascinated by true crime? A look at the psychology behind it.</p>
+          <ul class="tags">
+            <li>Literature research</li>
+            <li>Evolutionary psychology</li>
+            <li>Gender</li>
+          </ul>
+          <details>
+            <summary>Read the full summary</summary>
+            <div class="more">
+              <p>There is a large fascination with true crime stories implying that negativity and threats in stories attract human attention. It turns out that morbid curiosity, sensation seeking, and sexual curiosity play a role in this fascination. This paper provides an overview of how our fascination of the topic of true crime can be explained on a psychological, evolutionary, and biological level, including aspects related to gender.</p>
+            </div>
+          </details>
+          <!-- EDIT HERE: link to the paper (between the quotes after href=) -->
+          <a class="btn" href="https://drive.google.com/file/d/1kf_U8SoUu9rkWuKPtGIt3HUvXqp8zJsx/view" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>
+            Read the paper
+          </a>
+        </article>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <h2 class="section__title" id="skills-title">
+      <span class="section__icon" aria-hidden="true"><svg class="icon"><use href="#i-checklist"/></svg></span>
+      Skills &amp; languages
+    </h2>
+    <div class="skills-card">
+      <h3 class="visually-hidden">Core competencies</h3>
+      <ul class="competencies">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Diary &amp; calendar management</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg>Meeting &amp; event coordination</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>International collaboration</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Research administration</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Cost &amp; data analysis</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg>Microsoft Office suite</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-checklist"/></svg>Project coordination</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>Prioritising competing demands</li>
+      </ul>
+
+      <div class="two-columns">
+        <div>
+          <h3 class="subheading">Skills</h3>
+          <dl class="skills">
+                <dt>Documenting</dt>
+                <dd>Word, PowerPoint, Excel, LaTeX, Qualtrics, Canva</dd>
+                <dt>Data analysis</dt>
+                <dd>Excel, SPSS</dd>
+                <dt>Operating systems</dt>
+                <dd>macOS, Windows</dd>
+                <dt>Strengths</dt>
+                <dd>Interpersonal skills, problem-solving, teamwork &amp; communication, analytical thinking</dd>
+          </dl>
+        </div>
+        <div>
+          <h3 class="subheading">Languages</h3>
+          <!-- EDIT HERE: change the number after "level:" from 1 (basic) to 5 (native) -->
+          <dl class="languages">
+                <div>
+                  <dt>Dutch <span>Native</span></dt>
+                  <dd><span class="level" style="--level: 5" aria-hidden="true"></span></dd>
+                </div>
+                <div>
+                  <dt>English <span>Fluent</span></dt>
+                  <dd><span class="level" style="--level: 4" aria-hidden="true"></span></dd>
+                </div>
+                <div>
+                  <dt>German <span>Intermediate</span></dt>
+                  <dd><span class="level" style="--level: 3" aria-hidden="true"></span></dd>
+                </div>
+                <div>
+                  <dt>Spanish <span>Elementary</span></dt>
+                  <dd><span class="level" style="--level: 2" aria-hidden="true"></span></dd>
+                </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="contact-card">
+      <h2 id="contact-title">Let's get in touch</h2>
+      <p>Interested in working together, or want to know more? I'd love to hear from you.</p>
+      <a class="btn btn--light" href="mailto:helene.merk99@gmail.com">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+        Send me an email
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">© <span class="js-year">2026</span> Hélène Merk</footer>
+
+<script>
+  // Keeps the year in the footer up to date.
+  document.querySelectorAll(".js-year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // When the page is printed, open all "More about..." boxes so nothing is hidden.
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details").forEach(function (d) { d.open = true; });
+  });
+
+  // Highlights the menu item of the section you are looking at.
+  // At the very bottom of the page the last item (Contact) is highlighted.
+  (function () {
+    var links = document.querySelectorAll(".js-nav a[href^='#']");
+    var sections = [];
+    links.forEach(function (a) {
+      var s = document.getElementById(a.getAttribute("href").slice(1));
+      if (s) sections.push({ el: s, link: a });
+    });
+    if (!sections.length) return;
+
+    function update() {
+      var current = null;
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        current = sections[sections.length - 1];
+      } else {
+        var line = window.innerHeight * 0.4;
+        sections.forEach(function (s) {
+          if (s.el.getBoundingClientRect().top <= line) current = s;
+        });
+      }
+      sections.forEach(function (s) {
+        if (s === current) s.link.setAttribute("aria-current", "true");
+        else s.link.removeAttribute("aria-current");
+      });
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { update(); ticking = false; });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  })();
+</script>
+
+</body>
+</html>
